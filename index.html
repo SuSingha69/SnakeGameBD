@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head id="head_prat">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>Snake Game BD</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    
+
+    <!-- Loading Screen -->
+    <div id="LoadingScreen" class="menu-overlay" style="z-index:100;">
+        <img src="LoadingScreen.png" alt="Snake Game" style="width:150px;height:150px;animation:pulse 2s infinite;">
+        <h1 class="menu-title">SNAKE GAME</h1>
+        <div style="width:250px;height:16px;background:#1a1a1a;border-radius:10px;overflow:hidden;border:1px solid #2b4b2f;">
+        <div id="loadBar" style="width:0%;height:100%;background:#00ff04;border-radius:10px;transition:width 0.3s;"></div>
+    </div>
+    <p id="loadPercent" style="color:#00ff04;margin-top:10px;font-size:18px;">0%</p>
+    <p style="color:#888;font-size:20px;">Loading assets...</p>
+    </div>
+
+    <button id="muteBtn" onclick="toggleMute()" style="position:fixed;top:15px;right:15px;z-index:50;width:48px;height:48px;border-radius:50%;background:#2b4b2f;border:2px solid #00bf4c;color:#00ff04;font-size:20px;cursor:pointer;">🔊</button>
+
+    <audio id="themeMusic" src="themeSong.mp3" loop></audio>
+
+    <div id="StartMenu" class="menu-overlay hidden">
+        
+     <!--StartMenu div -->
+        <h1 class="menu-title">SNAKE GAME</h1>
+        <p style="font-size:25px;" >High Score: <span id="MenuHighScore">0</span></p>
+        <button id="PlayButton" type="button">Play Game</button>
+        <button id="SettingsButton" type="button">Settings</button>
+        <button id="ExitButton" type="button">Exit Game</button>
+        
+
+        <p class="instructions">Use Arrow Keys to move</p>
+        <p class="instructions"> Swipe the screen to move the Snake </p>
+        <P class="instructions">Press F11 or 'F' to toggle fullscreen</P>
+
+        <div class="particle" style="width:6px;height:6px;left:5%;background:#00ff04;animation-duration:4s;animation-delay:0s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:13%;background:#00bf4c;animation-duration:4s;animation-delay:0.8s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:21%;background:#2b4b2f;animation-duration:5s;animation-delay:1.6s;"></div>
+        <div class="particle" style="width:6px;height:6px;left:29%;background:#00ff04;animation-duration:7s;animation-delay:2.4s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:37%;background:#00bf4c;animation-duration:6s;animation-delay:3.2s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:45%;background:#2b4b2f;animation-duration:8s;animation-delay:4s;"></div>
+        <div class="particle" style="width:6px;height:6px;left:53%;background:#00ff04;animation-duration:5s;animation-delay:0.4s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:61%;background:#00bf4c;animation-duration:7s;animation-delay:1.2s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:69%;background:#2b4b2f;animation-duration:4s;animation-delay:2s;"></div>
+        <div class="particle" style="width:6px;height:6px;left:77%;background:#00ff04;animation-duration:8s;animation-delay:2.8s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:85%;background:#00bf4c;animation-duration:4s;animation-delay:3.6s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:93%;background:#2b4b2f;animation-duration:7s;animation-delay:4.4s;"></div>
+
+    </div>
+
+    <!-- Settings Menu -->
+    <div id="SettingsMenu" class="menu-overlay hidden" style="z-index:60;">
+        <h1 class="menu-title">SETTINGS</h1>
+
+        <div class="settings-group">
+            <label class="settings-label">Resolution</label>
+            <select id="resolutionSelect" class="settings-select">
+                <option value="640x480">640 × 480</option>
+                <option value="1280x720" selected>1280 × 720</option>
+                <option value="1600x900">1600 × 900</option>
+                <option value="1920x1080">1920 × 1080</option>
+            </select>
+        </div>
+
+        <div class="settings-group">
+            <label class="settings-label">Difficulty</label>
+            <select id="difficultySelect" class="settings-select">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+
+        <div class="settings-group">
+            <label class="settings-label">Volume</label>
+            <input id="volumeSlider" type="range" min="0" max="100" value="50" class="settings-slider">
+            <span id="volumeValue" style="color:#00ff04;margin-left:10px;">50%</span>
+        </div>
+
+        <button id="ResetScoreButton" type="button" class="menu-btn reset-btn">Reset Score</button>
+
+        <button id="SettingsBackButton" type="button">Back</button>
+    </div>
+
+
+
+    <div id="Game_PlayArea" class="hidden">
+        <label id="PointDisplay">Total Points: <span id="PointValue">0</span></label>
+        <label>Previous score: <span id="HighScoreValue">0</span></label>
+        <canvas id="gameWindow"></canvas>
+    </div>
+        <div id="PauseMenu" class="menu-overlay hidden">
+        <h1 class="menu-title pause-title">PAUSED</h1>
+        <button id="ResumeButton" type="button" class="menu-btn">Resume</button>
+        <button id="PauseSettingsButton" type="button" class="menu-btn">Settings</button>
+        <button id="ReturnToMenuButton" type="button" class="menu-btn">Return to Start Menu</button>
+        <p class="instructions">Press ESC to resume</p>
+        <P class="instructions">Press F11 to toggle fullscreen</P>
+
+        <div class="particle" style="width:6px;height:6px;left:5%;background:#ffcc00;animation-duration:6s;animation-delay:0s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:21%;background:#aa8800;animation-duration:10s;animation-delay:1.6s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:37%;background:#ffcc00;animation-duration:8s;animation-delay:3.2s;"></div>
+        <div class="particle" style="width:6px;height:6px;left:53%;background:#aa8800;animation-duration:12s;animation-delay:0.4s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:69%;background:#ffcc00;animation-duration:6s;animation-delay:2s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:85%;background:#aa8800;animation-duration:10s;animation-delay:3.6s;"></div>
+    </div>
+
+
+
+
+    <div id="GameOverMenu" class="menu-overlay hidden">
+        <h1 class="menu-title game-over-title">GAME OVER</h1>
+        <p class="final-score">Score: <span id="FinalScore">0</span></p>
+        <p>High Score: <span id="GameOverHighScore">0</span></p>
+        <button id="RestartButton" type="button" class="menu-btn">Restart Game</button>
+        <button id="RefreshPageButton" type="button" class="menu-btn">Return to Start Menu</button>
+        <button id="GameOverSettingsButton" type="button" class="menu-btn">Settings</button>
+
+        <div class="particle" style="width:6px;height:6px;left:5%;background:#ff0000;animation-duration:6s;animation-delay:0s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:21%;background:#ff4444;animation-duration:10s;animation-delay:1.6s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:37%;background:#cc0000;animation-duration:8s;animation-delay:3.2s;"></div>
+        <div class="particle" style="width:6px;height:6px;left:53%;background:#ff0000;animation-duration:12s;animation-delay:0.4s;"></div>
+        <div class="particle" style="width:10px;height:10px;left:69%;background:#ff4444;animation-duration:6s;animation-delay:2s;"></div>
+        <div class="particle" style="width:14px;height:14px;left:85%;background:#cc0000;animation-duration:10s;animation-delay:3.6s;"></div>
+        
+    </div>
+
+
+    <script src="sounds.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
